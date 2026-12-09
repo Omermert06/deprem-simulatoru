@@ -9,32 +9,33 @@ package com.mycompany.prolab3.model;
  * @author omerm
  */
 public class Mahalle {
+
     String id;
     String ad;
     int nufus;
     Dugum dugum;
-    
-    public Mahalle(String id, String ad, int nufus, Dugum dugum){
+
+    public Mahalle(String id, String ad, int nufus, Dugum dugum) {
         this.id = id;
         this.ad = ad;
         this.nufus = nufus;
         this.dugum = dugum;
     }
-    
-     public String getId(){
+
+    public String getId() {
         return this.id;
     }
-     
-     public String getAd(){
-         return this.ad;
-     }
-     
-     public int getNufus(){
-         return this.nufus;
-     }
-     
-     public Dugum getDugum(){
-         return this.dugum;
-     }
-     
+
+    public String getAd() {
+        return this.ad;
+    }
+
+    public int getNufus() {
+        return this.nufus;
+    }
+
+    public Dugum getDugum() {
+        return this.dugum;
+    }
+
 }

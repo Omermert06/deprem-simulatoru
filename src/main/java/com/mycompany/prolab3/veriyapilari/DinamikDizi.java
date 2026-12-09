@@ -8,58 +8,60 @@ package com.mycompany.prolab3.veriyapilari;
  *
  * @author omerm
  */
-public class DinamikDizi <T>{
+public class DinamikDizi<T> {
+
     private Object[] veriler;
     private int boyut;
-            
-        public DinamikDizi(Object[] veriler, int boyut){
-            this.boyut = boyut;
-            this.veriler = veriler;
-            }
-        
-        private void genislet(){
-            Object[] yeniVeriler = new Object[veriler.length * 2];
-            
-            for(int i = 0; i < boyut ; i++){
-                yeniVeriler[i] = veriler[i];
-            }
+
+    public DinamikDizi() {
+        this.boyut = 0;
+        this.veriler = new Object[16];
+    }
+
+    private void genislet() {
+        Object[] yeniVeriler = new Object[veriler.length * 2];
+
+        for (int i = 0; i < boyut; i++) {
+            yeniVeriler[i] = veriler[i];
         }
-        
-        private void ekle(T eleman){
-            if(boyut == veriler.length){
-                genislet();
-            }
-            veriler[boyut] = eleman;
-            boyut++;
+        veriler = yeniVeriler;
+    }
+
+    public void ekle(T eleman) {
+        if (boyut == veriler.length) {
+            genislet();
         }
-        
-        private T getir(int indeks){
-            if(indeks < 0 || indeks >= boyut){
-                throw new IndexOutOfBoundsException("Geçersiz indeks: " + indeks);
-            }
-            return (T) veriler[indeks];
+        veriler[boyut] = eleman;
+        boyut++;
+    }
+
+    public T getir(int indeks) {
+        if (indeks < 0 || indeks >= boyut) {
+            throw new IndexOutOfBoundsException("Geçersiz indeks: " + indeks);
         }
-        
-        public void ayarla(int indeks, T eleman){
-            if(indeks < 0 || indeks >= boyut){
-                throw new IndexOutOfBoundsException("Geçersiz indeks: " + indeks);
-            }            
-            veriler[indeks] = eleman;
+        return (T) veriler[indeks];
+    }
+
+    public void ayarla(int indeks, T eleman) {
+        if (indeks < 0 || indeks >= boyut) {
+            throw new IndexOutOfBoundsException("Geçersiz indeks: " + indeks);
         }
-        
-        public int getBoyut(){
-            return this.boyut;
+        veriler[indeks] = eleman;
+    }
+
+    public int getBoyut() {
+        return this.boyut;
+    }
+
+    public boolean bosMu() {
+        return boyut == 0;
+    }
+
+    public void temizle() {
+        for (int i = 0; i < boyut; i++) {
+            veriler[i] = null;
         }
-        
-        public boolean bosMu(){
-            return boyut == 0;
-        }
-        
-        public void temizle(){
-            for(int i = 0; i < boyut; i++){
-                veriler[i] = null;
-            }
-            boyut = 0;
-        }
-     
+        boyut = 0;
+    }
+
 }

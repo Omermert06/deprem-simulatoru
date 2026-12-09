@@ -15,7 +15,7 @@ public class HashTablosu<V> {
     private int kapasite;
     private int elemanSayisi;
 
-    public HashTablosu(String[] anahtarlar, Object[] degerler, int kapasite, int elemanSayisi) {
+    public HashTablosu() {
         this.kapasite = 53;
         this.anahtarlar = new String[kapasite];
         this.degerler = new Object[kapasite];
@@ -55,50 +55,49 @@ public class HashTablosu<V> {
         }
         return sayi;
     }
-    
-    private void genislet(){
-            int yeniKapasite = sonrakiAsal(kapasite * 2 + 1);
-            String[] yeniAnahtarlar = new String[yeniKapasite];
-            Object[] yeniDegerler = new Object[yeniKapasite];
-            
-            for(int i = 0; i < kapasite; i++){              
-                if(anahtarlar[i] != null){
-                    int yeniIndeks = hashFonksiyonu(anahtarlar[i],yeniKapasite);
-                    while(yeniAnahtarlar[yeniIndeks] != null){
-                        yeniIndeks = (yeniIndeks + 1) % yeniKapasite;        
-                    }
-                        yeniAnahtarlar[yeniIndeks] = anahtarlar[i];
-                        yeniDegerler[yeniIndeks] = degerler[i];
+
+    private void genislet() {
+        int yeniKapasite = sonrakiAsal(kapasite * 2 + 1);
+        String[] yeniAnahtarlar = new String[yeniKapasite];
+        Object[] yeniDegerler = new Object[yeniKapasite];
+
+        for (int i = 0; i < kapasite; i++) {
+            if (anahtarlar[i] != null) {
+                int yeniIndeks = hashFonksiyonu(anahtarlar[i], yeniKapasite);
+                while (yeniAnahtarlar[yeniIndeks] != null) {
+                    yeniIndeks = (yeniIndeks + 1) % yeniKapasite;
                 }
+                yeniAnahtarlar[yeniIndeks] = anahtarlar[i];
+                yeniDegerler[yeniIndeks] = degerler[i];
             }
-            kapasite = yeniKapasite;
-            degerler = yeniDegerler;
-            anahtarlar = yeniAnahtarlar;
         }
+        kapasite = yeniKapasite;
+        degerler = yeniDegerler;
+        anahtarlar = yeniAnahtarlar;
+    }
 
     public int boyut() {
         return anahtarlar.length;
     }
-    
-    public boolean icerirMi(String anahtar){
+
+    public boolean icerirMi(String anahtar) {
         int indeks = hashFonksiyonu(anahtar, kapasite);
         while (anahtarlar[indeks] != null) {
-        if (anahtarlar[indeks].equals(anahtar)) {
-            return true;
-        }
-        indeks = (indeks + 1) % kapasite;
-    }
-    return false;
-    }
-    
-    public void ekle(String anahtar, V deger){
-        int indeks = hashFonksiyonu(anahtar, kapasite);
-        
-        while(anahtarlar[indeks] != null){
-            if(anahtarlar[indeks].equals(deger)){
-                anahtarlar[indeks] = anahtar;
+            if (anahtarlar[indeks].equals(anahtar)) {
+                return true;
             }
-            else{
+            indeks = (indeks + 1) % kapasite;
+        }
+        return false;
+    }
+
+    public void ekle(String anahtar, V deger) {
+        int indeks = hashFonksiyonu(anahtar, kapasite);
+
+        while (anahtarlar[indeks] != null) {
+            if (anahtarlar[indeks].equals(deger)) {
+                anahtarlar[indeks] = anahtar;
+            } else {
                 indeks = (indeks + 1) % kapasite;
             }
             anahtarlar[indeks] = anahtar;
@@ -109,20 +108,20 @@ public class HashTablosu<V> {
             }
         }
     }
-    
-        public V getir(String anahtar) {
-    int indeks = hashFonksiyonu(anahtar, kapasite);
-    while (anahtarlar[indeks] != null) {
-        if (anahtarlar[indeks].equals(anahtar)) {
-            return (V) degerler[indeks];
+
+    public V getir(String anahtar) {
+        int indeks = hashFonksiyonu(anahtar, kapasite);
+        while (anahtarlar[indeks] != null) {
+            if (anahtarlar[indeks].equals(anahtar)) {
+                return (V) degerler[indeks];
+            }
+            indeks = (indeks + 1) % kapasite;
         }
-        indeks = (indeks + 1) % kapasite;
+        return null;
     }
-    return null;
-}
-    
-    public V getir(int anahtar){
+
+    public V getir(int anahtar) {
         return getir(String.valueOf(anahtar));
     }
-   
+
 }

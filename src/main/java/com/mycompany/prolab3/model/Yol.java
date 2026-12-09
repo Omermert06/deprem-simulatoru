@@ -20,9 +20,7 @@ public class Yol {
             Dugum dugum1, 
             Dugum dugum2, 
             int uzunlukM, 
-            int dayaniklilik, 
-            double ortaEnlem, 
-            double ortaBoylam, 
+            double dayaniklilik,  
             int indeks){
         this.id = id;
         this.dugum1 = dugum1;

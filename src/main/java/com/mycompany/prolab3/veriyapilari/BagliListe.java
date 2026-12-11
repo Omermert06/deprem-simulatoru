@@ -13,7 +13,7 @@ public class BagliListe <T> {
     private ListeDugumu<T> son;
     int boyut;
     
-    public BagliListe(ListeDugumu<T> bas, ListeDugumu<T> son, int boyut){
+    public BagliListe(){
         this.bas = null;
         this.son = null;
         boyut = 0;
@@ -23,7 +23,7 @@ public class BagliListe <T> {
        public ListeDugumu<T> sonraki;
        
        public ListeDugumu(T veri){
-           this.veri = null;
+           this.veri = veri;
            this.sonraki = null;
        }
     }

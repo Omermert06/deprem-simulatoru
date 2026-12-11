@@ -9,12 +9,12 @@ package com.mycompany.prolab3.model;
  * @author omerm
  */
 public class Yol {
-    String id;
-    Dugum dugum1, dugum2;
-    int uzunlukM;
-    double dayaniklilik;
-    double ortaEnlem, ortaBoylam;
-    int indeks;
+    public String id;
+    public Dugum dugum1, dugum2;
+    public int uzunlukM;
+    public double dayaniklilik;
+    public double ortaEnlem, ortaBoylam;
+    public int indeks;
     
     public Yol(String id, 
             Dugum dugum1, 

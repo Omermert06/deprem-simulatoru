@@ -10,9 +10,10 @@ package com.mycompany.prolab3.model;
  * @author omerm
  */
 public class Dugum {
-    String id;
-    double enlem,boylam;
-    int indeks;
+    public String id;
+    public double enlem;
+    public double boylam;
+    public int indeks;
     
     public Dugum(String id, double enlem, double boylam, int indeks){
         this.id = id;

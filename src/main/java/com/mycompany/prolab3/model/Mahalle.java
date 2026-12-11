@@ -10,10 +10,10 @@ package com.mycompany.prolab3.model;
  */
 public class Mahalle {
 
-    String id;
-    String ad;
-    int nufus;
-    Dugum dugum;
+    public String id;
+    public String ad;
+    public int nufus;
+    public Dugum dugum;
 
     public Mahalle(String id, String ad, int nufus, Dugum dugum) {
         this.id = id;

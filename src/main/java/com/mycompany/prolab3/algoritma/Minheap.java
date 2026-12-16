@@ -26,15 +26,13 @@ public class Minheap {
     private int boyut;
     private int kapasite;
 
-    private static final int FRONT = 1;
-
     public Minheap(int kapasite) {
         this.kapasite = kapasite;
         this.boyut = 0;
+        this.Heap = new Eleman[kapasite];
     }
 
     public void ekle(int dugum, int mesafe) {
-        Eleman[] yeni = null;
         if (boyut >= kapasite) {
             genislet();
         }
@@ -87,6 +85,7 @@ public class Minheap {
             yeniVeriler[i] = Heap[i];
         }
         Heap = yeniVeriler;
+        kapasite = Heap.length;
     }
 
     private void takas(int a, int b) {

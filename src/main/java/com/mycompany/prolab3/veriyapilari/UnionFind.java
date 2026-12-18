@@ -24,7 +24,7 @@ public class UnionFind {
         int kokA = bul(a);
         int kokB = bul(b);
         if (kokA == kokB) {
-            return false; // zaten bağlı (döngü oluşur)
+            return false; 
         }
         if (derece[kokA] < derece[kokB]) {
             ebeveyn[kokA] = kokB;

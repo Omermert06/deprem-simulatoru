@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.prolab3.algoritma;
 
-/**
- *
- * @author omerm
- */
 public class Yigit {
 
     private int[] veriler;
@@ -35,7 +27,7 @@ public class Yigit {
 
     public int cikar() {
         if (bosMu()) {
-            throw new IllegalStateException("Kuyruk Bos (Underflow)");
+            throw new IllegalStateException("Yigit Bos (Underflow)");
         }
         int eleman = veriler[tepe];
         tepe--;
@@ -59,7 +51,7 @@ public class Yigit {
     }
 
     public void temizle() {
-
+         this.tepe = -1;
     }
 
 }

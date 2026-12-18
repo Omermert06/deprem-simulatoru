@@ -1,15 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.prolab3.algoritma;
 
-import com.mycompany.prolab3.veriyapilari.DinamikDizi;
-
-/**
- *
- * @author omerm
- */
 public class Minheap {
 
     public static class Eleman {

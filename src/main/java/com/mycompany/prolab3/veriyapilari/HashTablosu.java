@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.prolab3.veriyapilari;
 
-/**
- *
- * @author omerm
- */
 public class HashTablosu<V> {
 
     private String[] anahtarlar;
@@ -77,7 +69,7 @@ public class HashTablosu<V> {
     }
 
     public int boyut() {
-        return anahtarlar.length;
+        return elemanSayisi;
     }
 
     public boolean icerirMi(String anahtar) {
@@ -93,20 +85,23 @@ public class HashTablosu<V> {
 
     public void ekle(String anahtar, V deger) {
         int indeks = hashFonksiyonu(anahtar, kapasite);
-
         while (anahtarlar[indeks] != null) {
-            if (anahtarlar[indeks].equals(deger)) {
-                anahtarlar[indeks] = anahtar;
-            } else {
-                indeks = (indeks + 1) % kapasite;
+            if (anahtarlar[indeks].equals(anahtar)) {
+                degerler[indeks] = deger;
+                return;
             }
-            anahtarlar[indeks] = anahtar;
-            degerler[indeks] = deger;
-            elemanSayisi++;
-            if ((double) elemanSayisi / kapasite > 0.7) {
-                genislet();
-            }
+            indeks = (indeks + 1) % kapasite;
         }
+        anahtarlar[indeks] = anahtar;
+        degerler[indeks] = deger;
+        elemanSayisi++;
+        if ((double) elemanSayisi / kapasite > 0.7) {
+            genislet();
+        }
+    }
+
+    public void ekle(int anahtar, V deger) {
+        ekle(String.valueOf(anahtar), deger);
     }
 
     public V getir(String anahtar) {

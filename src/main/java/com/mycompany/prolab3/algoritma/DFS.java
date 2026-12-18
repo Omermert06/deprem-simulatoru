@@ -1,16 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.prolab3.algoritma;
 
 import com.mycompany.prolab3.model.*;
 import com.mycompany.prolab3.veriyapilari.*;
 
-/**
- *
- * @author omerm
- */
 public class DFS {
 
     private Graf graf;
@@ -72,7 +64,7 @@ public class DFS {
                         kesif[v] = enDusuk[v] = ++zaman;
                         siradakiKomsu[v] = graf.getKomsular(v).basGetir();
                         yigit.ekle(v);
-                    } else if (v != ebeveyn[u]) {
+                    } else if (yol != gelenYol[u]) {
                         if (kesif[v] < enDusuk[u]) {
                             enDusuk[u] = kesif[v];
                         }

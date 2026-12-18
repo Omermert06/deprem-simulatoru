@@ -1,23 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.prolab3.ui;
 
 import com.mycompany.prolab3.model.*;
 import com.mycompany.prolab3.veriyapilari.*;
 import java.io.IOException;
-import java.io.FileReader;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
-/**
- *
- * @author omerm
- */
 public class VeriOkuyucu {
 
     public Senaryo senaryo;
